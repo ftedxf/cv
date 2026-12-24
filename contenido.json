@@ -4,57 +4,129 @@
   "detalle": "18 años, Argentina. Español nativo.",
   "discord": "cai.zfocuceado",
   "redes": [
-    { "texto": "YouTube", "url": "https://youtube.com/@CaizFocuceado" },
-    { "texto": "Twitch", "url": "https://twitch.tv/srresuyt" }
+    {
+      "texto": "YouTube",
+      "url": "https://youtube.com/@CaizFocuceado"
+    },
+    {
+      "texto": "Twitch",
+      "url": "https://twitch.tv/srresuyt"
+    }
   ],
   "cifras": [
-    { "valor": "3+", "texto": "servidores gestionados" },
-    { "valor": "2+", "texto": "años de experiencia" },
-    { "valor": "1000+", "texto": "jugadores atendidos" }
+    {
+      "valor": "3+",
+      "texto": "servidores gestionados"
+    },
+    {
+      "valor": "2+",
+      "texto": "años de experiencia"
+    },
+    {
+      "valor": "1000+",
+      "texto": "jugadores atendidos"
+    }
   ],
   "experiencia": [
     {
       "anio": "2025",
-      "servidores": [{ "nombre": "Koruh", "rol": "Owner" }],
+      "servidores": [
+        {
+          "nombre": "Koruh",
+          "rol": "Owner"
+        }
+      ],
       "descripcion": "Gestión total del servidor, desarrollo de estrategias de crecimiento y organización de eventos masivos."
     },
     {
       "anio": "2024",
       "servidores": [
-        { "nombre": "AstralMC", "rol": "Trialmod" },
-        { "nombre": "DynamicPvP", "rol": "Moderador" },
-        { "nombre": "HolyPvP", "rol": "Trialmod" },
-        { "nombre": "HazelMC", "rol": "Trialmod" },
-        { "nombre": "MineFun", "rol": "Helper" }
+        {
+          "nombre": "AstralMC",
+          "rol": "Trialmod"
+        },
+        {
+          "nombre": "DynamicPvP",
+          "rol": "Moderador"
+        },
+        {
+          "nombre": "HolyPvP",
+          "rol": "Trialmod"
+        },
+        {
+          "nombre": "HazelMC",
+          "rol": "Trialmod"
+        },
+        {
+          "nombre": "MineFun",
+          "rol": "Helper"
+        }
       ],
       "descripcion": "En los cinco: moderación, resolución de conflictos, reporte de bugs y mantenimiento de la comunidad activa."
     },
     {
       "anio": "2023",
-      "servidores": [{ "nombre": "StealPvP", "rol": "Manager y configurador" }],
+      "servidores": [
+        {
+          "nombre": "StealPvP",
+          "rol": "Manager y configurador"
+        }
+      ],
       "descripcion": "Configuración de plugins, gestión de staff, organización de eventos y mantenimiento del servidor."
     },
     {
       "anio": "2022",
-      "servidores": [{ "nombre": "SkylexMC", "rol": "Co-owner" }],
+      "servidores": [
+        {
+          "nombre": "SkylexMC",
+          "rol": "Co-owner"
+        }
+      ],
       "descripcion": "Moderación, resolución de conflictos, reporte de bugs y mantenimiento de la comunidad activa."
     }
   ],
   "desarrollo": "Plugins de Minecraft en Java, de la versión 8 a la 17, sobre las API de Spigot y Paper.",
   "tecnologias": [
-    { "nombre": "Compilación", "detalle": "Maven, Gradle" },
-    { "nombre": "Datos", "detalle": "MySQL, Redis" },
-    { "nombre": "Configuración", "detalle": "YAML, JSON" }
+    {
+      "nombre": "Compilación",
+      "detalle": "Maven"
+    },
+    {
+      "nombre": "Datos",
+      "detalle": "MySQL, Redis"
+    },
+    {
+      "nombre": "Configuración",
+      "detalle": "YAML, JSON"
+    }
   ],
   "codigo": "public class KoruhCore extends JavaPlugin {\n\n    @Override\n    public void onEnable() {\n        getLogger().info(\"KoruhCore activado!\");\n        new PlayerManager(this);\n    }\n}",
   "habilidades": [
-    { "nombre": "LuckPerms", "detalle": "Configuración avanzada" },
-    { "nombre": "Essentials", "detalle": "Comandos y configuraciones" },
-    { "nombre": "WorldEdit", "detalle": "Construcción y edición" },
-    { "nombre": "Moderación", "detalle": "Gestión de reportes" }
+    {
+      "nombre": "LuckPerms",
+      "detalle": "Configuración avanzada"
+    },
+    {
+      "nombre": "Essentials",
+      "detalle": "Comandos y configuraciones"
+    },
+    {
+      "nombre": "WorldEdit",
+      "detalle": "Construcción y edición"
+    },
+    {
+      "nombre": "Moderación",
+      "detalle": "Gestión de reportes"
+    }
   ],
   "contacto": [
-    { "texto": "GitHub", "url": "https://github.com/ftedxf" },
-    { "texto": "SpigotMC", "url": "https://www.spigotmc.org/members/srvalo.1234567/" }
+    {
+      "texto": "GitHub",
+      "url": "https://github.com/ftedxf"
+    },
+    {
+      "texto": "SpigotMC",
+      "url": "https://www.spigotmc.org/members/srvalo.1234567/"
+    }
   ]
 }
