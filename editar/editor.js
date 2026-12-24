@@ -1,6 +1,4 @@
-const REPO = 'ftedxf/cv';
-const RAMA = 'main';
-const ARCHIVO = `https://api.github.com/repos/${REPO}/contents/contenido.json`;
+const EDITOR = 'https://lunarihcf.cc/calmterror/portafolio/editar/';
 
 const formularioEntrar = document.getElementById('entrar');
 const avisoEntrar = formularioEntrar.querySelector('[role=alert]');
@@ -8,7 +6,6 @@ const panel = document.getElementById('panel');
 const formulario = document.getElementById('contenido');
 const estado = document.getElementById('estado');
 
-let token = sessionStorage.getItem('token') || '';
 let version;
 let raiz;
 let pendiente = false;
@@ -87,55 +84,41 @@ function crearGrupo(campos, valores) {
   };
 }
 
-const ERRORES = {
-  401: 'GitHub no aceptó el token. Revisá que esté completo y que no haya vencido',
-  403: `El token no tiene permiso de escritura (Contents) en ${REPO}`,
-  404: `El token no tiene acceso a ${REPO}, o falta contenido.json`,
-  409: 'El contenido cambió desde que abriste el editor. Copiá lo que escribiste y recargá',
-};
-
-async function pedir(opciones = {}) {
-  const direccion = opciones.method ? ARCHIVO : `${ARCHIVO}?ref=${RAMA}`;
-  const respuesta = await fetch(direccion, {
-    ...opciones,
+async function pedir(metodo, accion, datos) {
+  const respuesta = await fetch(`../api/${accion}`, {
+    method: metodo,
     cache: 'no-store',
-    headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${token}` },
-  }).catch(() => { throw new Error('No hay conexión con GitHub'); });
-  if (!respuesta.ok) throw new Error(ERRORES[respuesta.status] || `GitHub respondió con el error ${respuesta.status}`);
-  return respuesta.json();
-}
-
-function aBase64(texto) {
-  let binario = '';
-  for (const byte of new TextEncoder().encode(texto)) binario += String.fromCharCode(byte);
-  return btoa(binario);
-}
-
-function deBase64(datos) {
-  const bytes = Uint8Array.from(atob(datos.replace(/\s/g, '')), c => c.charCodeAt(0));
-  return new TextDecoder().decode(bytes);
+    headers: datos ? { 'Content-Type': 'application/json' } : {},
+    body: datos && JSON.stringify(datos),
+  }).catch(() => { throw new Error('No hay conexión con el servidor'); });
+  const cuerpo = await respuesta.json().catch(() => ({ error: 'Falta actualizar el Worker en Cloudflare' }));
+  if (!respuesta.ok || cuerpo.error) throw Object.assign(new Error(cuerpo.error), { estado: respuesta.status });
+  return cuerpo;
 }
 
 async function abrir() {
-  const archivo = await pedir();
-  version = archivo.sha;
-  raiz = crearGrupo(esquema, JSON.parse(deBase64(archivo.content)));
+  const contenido = await pedir('GET', 'contenido');
+  version = contenido.version;
+  raiz = crearGrupo(esquema, contenido.datos);
   formulario.replaceChildren(raiz.nodo);
-  sessionStorage.setItem('token', token);
   formularioEntrar.hidden = true;
   panel.hidden = false;
 }
 
-function salir() {
-  sessionStorage.removeItem('token');
-  location.reload();
+async function salir() {
+  try {
+    await pedir('POST', 'salir', {});
+    location.reload();
+  } catch (error) {
+    avisar(error.message, true);
+  }
 }
 
 formularioEntrar.addEventListener('submit', async evento => {
   evento.preventDefault();
   avisoEntrar.textContent = '';
-  token = formularioEntrar.token.value.trim();
   try {
+    await pedir('POST', 'entrar', { usuario: formularioEntrar.usuario.value.trim(), clave: formularioEntrar.clave.value });
     await abrir();
     formularioEntrar.reset();
   } catch (error) {
@@ -152,16 +135,7 @@ formulario.addEventListener('submit', async evento => {
   avisar('Guardando');
   pendiente = false;
   try {
-    const respuesta = await pedir({
-      method: 'PUT',
-      body: JSON.stringify({
-        message: 'Actualizar contenido',
-        content: aBase64(`${JSON.stringify(raiz.leer(), null, 2)}\n`),
-        sha: version,
-        branch: RAMA,
-      }),
-    });
-    version = respuesta.content.sha;
+    version = (await pedir('PUT', 'contenido', { version, datos: raiz.leer() })).version;
     avisar(pendiente ? 'Cambios sin guardar' : 'Guardado. Se ve en la página en 1 o 2 minutos');
   } catch (error) {
     pendiente = true;
@@ -177,4 +151,10 @@ addEventListener('beforeunload', evento => {
   if (pendiente) evento.preventDefault();
 });
 
-if (token) abrir().catch(error => { avisoEntrar.textContent = error.message; });
+if (location.hostname.endsWith('.github.io')) {
+  location.replace(EDITOR);
+} else {
+  abrir().catch(error => {
+    if (error.estado !== 401) avisoEntrar.textContent = error.message;
+  });
+}
