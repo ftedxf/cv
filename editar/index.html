@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Editar portafolio</title>
@@ -15,7 +15,8 @@
 <body>
 <form id="entrar" class="entrar">
   <h1>Editar portafolio</h1>
-  <label>Token de GitHub <input type="password" name="token" autocomplete="off" required></label>
+  <label>Usuario <input name="usuario" value="admin" autocomplete="username" required></label>
+  <label>Contraseña <input type="password" name="clave" autocomplete="current-password" required></label>
   <button class="boton">Entrar</button>
   <p role="alert"></p>
 </form>
